@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY Burger Dakar — Les Meilleurs Burgers de Dakar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E63946;
+            --yellow: #FFD60A;
+            --dark: #1a1a1a;
+            --white: #FFFFFF;
+            --gray-light: #f5f5f5;
+            --orange: #FF6B35;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: var(--dark); background: var(--white); }
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: var(--dark); padding: 1rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        nav .logo { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--yellow); }
+        nav .logo span { color: var(--red); }
+        nav ul { list-style: none; display: flex; gap: 2rem; }
+        nav a { color: var(--white); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: var(--yellow); }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(rgba(26,26,26,0.7), rgba(26,26,26,0.7)),
+                        url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1920') center/cover;
+            color: var(--white); padding: 2rem;
+        }
+        .hero h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; line-height: 1.1; }
+        .hero h1 .highlight { color: var(--yellow); }
+        .hero p { font-size: 1.3rem; margin: 1.5rem 0 2rem; opacity: 0.9; }
+        .hero .badges { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+        .badge { background: var(--red); color: white; padding: 0.5rem 1rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; }
+        .badge.yellow { background: var(--yellow); color: var(--dark); }
+
+        .btn {
+            display: inline-block; padding: 1rem 2.5rem; font-weight: 700; text-decoration: none;
+            text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; border-radius: 50px;
+        }
+        .btn-red { background: var(--red); color: white; }
+        .btn-red:hover { background: #c62f3b; transform: translateY(-2px); }
+        .btn-yellow { background: var(--yellow); color: var(--dark); }
+        .btn-yellow:hover { background: #e6c009; transform: translateY(-2px); }
+
+        /* SECTIONS */
+        section { padding: 5rem 2rem; }
+        .section-title { text-align: center; margin-bottom: 3rem; }
+        .section-title h2 { font-size: 2.5rem; font-weight: 800; }
+        .section-title .accent { color: var(--red); }
+
+        /* MENU */
+        .menu { background: var(--gray-light); }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto; }
+        .menu-card {
+            background: var(--white); border-radius: 16px; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s;
+        }
+        .menu-card:hover { transform: translateY(-5px); }
+        .menu-card img { width: 100%; height: 200px; object-fit: cover; }
+        .menu-card .content { padding: 1.5rem; }
+        .menu-card h3 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+        .menu-card .price { color: var(--red); font-weight: 800; font-size: 1.2rem; }
+        .menu-card p { color: #666; font-size: 0.9rem; margin-top: 0.5rem; }
+        .tag { display: inline-block; background: var(--yellow); color: var(--dark); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-top: 0.5rem; }
+
+        /* PROMO */
+        .promo {
+            background: var(--red); color: white; text-align: center; padding: 4rem 2rem;
+        }
+        .promo h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
+        .promo p { font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9; }
+        .promo .btn-yellow { font-size: 1.1rem; }
+
+        /* WHY US */
+        .why { background: var(--dark); color: var(--white); }
+        .why .section-title h2 { color: var(--white); }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; max-width: 900px; margin: 0 auto; text-align: center; }
+        .why-item .icon { font-size: 3rem; margin-bottom: 1rem; }
+        .why-item h3 { margin-bottom: 0.5rem; color: var(--yellow); }
+        .why-item p { color: #aaa; font-size: 0.9rem; }
+
+        /* LOCATION */
+        .location { background: var(--gray-light); }
+        .location-content { max-width: 800px; margin: 0 auto; text-align: center; }
+        .location-content p { font-size: 1.1rem; color: #555; line-height: 1.8; }
+        .location-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .loc-card { background: white; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .loc-card h3 { color: var(--red); margin-bottom: 0.5rem; }
+        .loc-card p { color: #555; font-size: 0.95rem; }
+
+        /* FOOTER */
+        footer { background: var(--dark); color: var(--white); text-align: center; padding: 2rem; }
+        footer .logo-footer { font-family: 'Poppins'; font-weight: 800; font-size: 1.5rem; color: var(--yellow); margin-bottom: 0.5rem; }
+        footer .logo-footer span { color: var(--red); }
+        footer p { color: #888; font-size: 0.85rem; }
+
+        /* WHATSAPP */
+        .whatsapp-float {
+            position: fixed; bottom: 2rem; right: 2rem; width: 60px; height: 60px;
+            background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.4); z-index: 99; text-decoration: none; font-size: 1.8rem;
+            transition: transform 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">MY <span>BURGER</span></div>
+    <ul>
+        <li><a href="#menu">La Carte</a></li>
+        <li><a href="#promo">Promos</a></li>
+        <li><a href="#why">Pourquoi Nous</a></li>
+        <li><a href="#location">Nous Trouver</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div>
+        <div class="badges">
+            <span class="badge">🍔 Burgers Gourmands</span>
+            <span class="badge yellow">⚡ Livraison Rapide</span>
+        </div>
+        <h1>LES MEILLEURS<br><span class="highlight">BURGERS</span><br>DE DAKAR</h1>
+        <p>Fraîchement préparés, toujours savoureux. Commandez maintenant !</p>
+        <a href="https://wa.me/221" class="btn btn-yellow">Commander sur WhatsApp</a>
+    </div>
+</section>
+
+<section class="menu" id="menu">
+    <div class="section-title">
+        <h2>Notre <span class="accent">Carte</span></h2>
+    </div>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Classic Burger">
+            <div class="content">
+                <h3>Classic Burger</h3>
+                <div class="price">3 500 FCFA</div>
+                <p>Steak haché, cheddar, laitue, tomate, sauce maison</p>
+                <span class="tag">BEST SELLER</span>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600" alt="Double Cheese">
+            <div class="content">
+                <h3>Double Cheese</h3>
+                <div class="price">4 500 FCFA</div>
+                <p>Double steak, double cheddar, oignons caramélisés</p>
+                <span class="tag">🔥 POPULAIRE</span>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600" alt="Chicken Burger">
+            <div class="content">
+                <h3>Chicken Crispy</h3>
+                <div class="price">3 800 FCFA</div>
+                <p>Poulet croustillant, coleslaw, sauce BBQ</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600" alt="Bacon Burger">
+            <div class="content">
+                <h3>Bacon Deluxe</h3>
+                <div class="price">4 200 FCFA</div>
+                <p>Steak, bacon croustillant, œuf, cheddar fondu</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=600" alt="Frites">
+            <div class="content">
+                <h3>Frites Maison</h3>
+                <div class="price">1 500 FCFA</div>
+                <p>Coupées à la main, assaisonnées épices secrètes</p>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600" alt="Milkshake">
+            <div class="content">
+                <h3>Milkshake</h3>
+                <div class="price">2 000 FCFA</div>
+                <p>Vanille, Chocolat, ou Fraise — fait maison</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="promo" id="promo">
+    <h2>🎉 MENU COMBO</h2>
+    <p>Burger + Frites + Boisson — à partir de 5 000 FCFA</p>
+    <a href="https://wa.me/221" class="btn btn-yellow">Commander maintenant</a>
+</section>
+
+<section class="why" id="why">
+    <div class="section-title">
+        <h2>Pourquoi <span style="color:#FFD60A">MY Burger</span> ?</h2>
+    </div>
+    <div class="why-grid">
+        <div class="why-item">
+            <div class="icon">🥩</div>
+            <h3>Frais & Local</h3>
+            <p>Ingrédients frais livrés chaque jour, viande de qualité</p>
+        </div>
+        <div class="why-item">
+            <div class="icon">⚡</div>
+            <h3>Ultra Rapide</h3>
+            <p>Commande prête en 10 minutes, livraison express</p>
+        </div>
+        <div class="why-item">
+            <div class="icon">💰</div>
+            <h3>Prix Accessibles</h3>
+            <p>Des burgers gourmands à partir de 3 500 FCFA</p>
+        </div>
+        <div class="why-item">
+            <div class="icon">📍</div>
+            <h3>Centre-Ville</h3>
+            <p>Idéalement situé au cœur de Dakar</p>
+        </div>
+    </div>
+</section>
+
+<section class="location" id="location">
+    <div class="section-title">
+        <h2>Nous <span class="accent">Trouver</span></h2>
+    </div>
+    <div class="location-cards">
+        <div class="loc-card">
+            <h3>📍 Adresse</h3>
+            <p>Centre-ville, Dakar<br>Sénégal</p>
+        </div>
+        <div class="loc-card">
+            <h3>🕐 Horaires</h3>
+            <p>Lun — Dim<br>11h00 — 23h00</p>
+        </div>
+        <div class="loc-card">
+            <h3>📞 Commande</h3>
+            <p>WhatsApp disponible<br>Livraison sur demande</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="logo-footer">MY <span>BURGER</span> DAKAR</div>
+    <p>© 2026 MY Burger Dakar — Tous droits réservés</p>
+</footer>
+
+<a href="https://wa.me/221" class="whatsapp-float" title="Commander sur WhatsApp">💬</a>
+
+</body>
+</html>
